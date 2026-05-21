@@ -1,0 +1,41 @@
+﻿<Window x:Class="MinesweeperApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сапер (WPF ООП)" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+            <Button Content="Новая игра" Width="100" Height="30" Click="BtnNewGame_Click"/>
+            <TextBlock x:Name="TxtStatus" Text="Статус: Игра идет" VerticalAlignment="Center" Margin="20,0,0,0" FontWeight="Bold"/>
+        </StackPanel>
+
+        
+        <ItemsControl x:Name="BoardControl" Grid.Row="1">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    
+                    <UniformGrid x:Name="GameGrid" Rows="{Binding Rows}" Columns="{Binding Columns}"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Content="{Binding Content}" 
+                            FontSize="16" FontWeight="Bold"
+                            Click="Cell_Click" 
+                            MouseRightButtonUp="Cell_RightClick">
+                        <Button.Background>
+                            <SolidColorBrush Color="{Binding BackgroundHex}"/>
+                        </Button.Background>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</Window>
